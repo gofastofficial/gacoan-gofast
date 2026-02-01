@@ -1,0 +1,641 @@
+﻿<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>GOFAST • Order Gacoan</title>
+  <style>
+    :root{
+      --bg1:#f6fff9;
+      --bg2:#e9fff1;
+      --card:#ffffff;
+      --text:#0f172a;
+      --muted:#64748b;
+      --line:#e2e8f0;
+      --green:#16a34a;
+      --green2:#22c55e;
+      --shadow: 0 12px 28px rgba(15,23,42,.08);
+      --radius: 18px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+      color:var(--text);
+      background:
+        radial-gradient(900px 500px at 10% 10%, rgba(34,197,94,.14), transparent 60%),
+        radial-gradient(900px 500px at 90% 0%, rgba(22,163,74,.10), transparent 55%),
+        linear-gradient(180deg, var(--bg1), var(--bg2));
+      min-height:100vh;
+    }
+    .wrap{max-width:1100px;margin:0 auto;padding:18px 14px 90px}
+    header{
+      position:sticky; top:0; z-index:50;
+      backdrop-filter: blur(10px);
+      background: rgba(246,255,249,.7);
+      border-bottom:1px solid rgba(226,232,240,.7);
+    }
+    .head{
+      max-width:1100px;margin:0 auto;padding:14px 14px;
+      display:flex;gap:12px;align-items:center;justify-content:space-between;
+      flex-wrap:wrap;
+    }
+    .brand{display:flex;align-items:center;gap:10px}
+    .logo{
+      width:40px;height:40px;border-radius:12px;
+      background: linear-gradient(135deg, var(--green), var(--green2));
+      box-shadow: 0 10px 20px rgba(34,197,94,.25);
+      display:grid;place-items:center;
+      color:white;font-weight:900;letter-spacing:.5px;
+    }
+    .brand h1{font-size:15px;margin:0;line-height:1.2}
+    .brand p{margin:0;font-size:12px;color:var(--muted)}
+    .righthead{display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+    .badge{
+      display:inline-flex;align-items:center;gap:6px;
+      padding:6px 10px;border-radius:999px;
+      background: rgba(34,197,94,.12);
+      border:1px solid rgba(34,197,94,.35);
+      color:#065f46;font-size:12px;font-weight:800;
+    }
+    .small{font-size:12px;color:var(--muted)}
+    .grid{
+      display:grid;
+      grid-template-columns: 1.15fr .85fr;
+      gap:14px;
+      margin-top:16px;
+    }
+    @media (max-width: 920px){ .grid{grid-template-columns:1fr} }
+    .card{
+      background: rgba(255,255,255,.78);
+      border:1px solid rgba(226,232,240,.85);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow:hidden;
+    }
+    .card .top{
+      padding:14px 14px 10px;
+      display:flex;gap:10px;align-items:flex-end;justify-content:space-between;
+      border-bottom:1px solid rgba(226,232,240,.7);
+      flex-wrap:wrap;
+    }
+    .card .top h2{margin:0;font-size:14px}
+    .card .top span{font-size:12px;color:var(--muted)}
+    .section{padding:14px}
+    .input, select, textarea{
+      width:100%;
+      padding:11px 12px;
+      border-radius:14px;
+      border:1px solid rgba(226,232,240,.95);
+      background: rgba(255,255,255,.85);
+      outline:none;
+      font-size:14px;
+    }
+    textarea{min-height:76px; resize:vertical}
+    .two{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+    @media (max-width: 520px){ .two{grid-template-columns:1fr} }
+
+    .cats{display:flex; gap:8px; flex-wrap:wrap; margin-top:10px;}
+    .catbtn{
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.75);
+      padding:8px 10px;border-radius:999px;
+      font-size:12px; cursor:pointer;
+      color:var(--muted);
+    }
+    .catbtn.active{
+      border-color: rgba(34,197,94,.55);
+      color:#065f46;
+      background: rgba(34,197,94,.12);
+    }
+
+    .menu{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:10px;
+      margin-top:12px;
+    }
+    @media (max-width: 620px){ .menu{grid-template-columns:1fr} }
+    .item{
+      padding:12px;
+      border-radius:16px;
+      background: rgba(255,255,255,.88);
+      border:1px solid rgba(226,232,240,.9);
+      transition: .15s ease;
+    }
+    .item:hover{transform: translateY(-1px); box-shadow: 0 12px 24px rgba(2,6,23,.07);}
+    .item h3{margin:0 0 6px;font-size:14px}
+    .meta{display:flex;justify-content:space-between;gap:10px;align-items:center}
+    .price{font-weight:800}
+    .desc{margin:6px 0 0;font-size:12px;color:var(--muted);line-height:1.35}
+    .btn{
+      border:none; cursor:pointer;
+      border-radius: 14px;
+      padding:10px 12px;
+      font-weight:800; font-size:13px;
+      background: linear-gradient(135deg, var(--green), var(--green2));
+      color:white;
+      box-shadow: 0 12px 22px rgba(34,197,94,.22);
+      transition:.15s ease;
+    }
+    .btn:active{transform: translateY(1px)}
+    .btn.ghost{
+      background: rgba(255,255,255,.8);
+      color: #0f172a;
+      border:1px solid rgba(226,232,240,.95);
+      box-shadow:none;
+      font-weight:750;
+    }
+
+    .cartlist{display:flex;flex-direction:column;gap:10px}
+    .cartitem{
+      display:flex;gap:10px;align-items:flex-start;justify-content:space-between;
+      padding:12px;border-radius:16px;
+      background: rgba(255,255,255,.88);
+      border:1px solid rgba(226,232,240,.9);
+    }
+    .cartitem h4{margin:0;font-size:13px}
+    .sub{margin:4px 0 0;font-size:12px;color:var(--muted)}
+    .qty{display:flex;gap:6px;align-items:center;}
+    .qbtn{
+      width:32px;height:32px;border-radius:12px;
+      border:1px solid rgba(226,232,240,.95);
+      background: rgba(255,255,255,.9);
+      cursor:pointer; font-weight:900;
+    }
+    .qnum{min-width:26px;text-align:center;font-weight:900}
+    .totals{
+      margin-top:10px;
+      padding-top:10px;
+      border-top:1px dashed rgba(148,163,184,.6);
+      display:flex;flex-direction:column;gap:6px;
+      font-size:13px;
+    }
+    .totals .line{
+      display:flex;justify-content:space-between;gap:10px;
+      color:var(--muted);
+    }
+    .totals .grand{
+      color:var(--text);
+      font-size:15px;
+      font-weight:900;
+    }
+    .noteBox{
+      margin-top:10px;
+      padding:10px 12px;border-radius:14px;
+      background: rgba(239,246,255,.65);
+      border:1px solid rgba(59,130,246,.18);
+      color:#1e3a8a;
+      font-size:12px;line-height:1.35;
+    }
+    .stickybar{
+      position:fixed; left:0; right:0; bottom:0; z-index:60;
+      padding:10px 12px;
+      background: rgba(246,255,249,.8);
+      backdrop-filter: blur(10px);
+      border-top:1px solid rgba(226,232,240,.75);
+    }
+    .stickyinner{
+      max-width:1100px;margin:0 auto;
+      display:flex;align-items:center;justify-content:space-between;gap:10px;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="head">
+    <div class="brand">
+      <div class="logo">GF</div>
+      <div>
+        <h1>GOFAST • Order Gacoan</h1>
+        <p>Pilih menu sendiri, lalu kirim pesanan otomatis ke WhatsApp GOFAST</p>
+      </div>
+    </div>
+
+    <div class="righthead">
+      <span class="badge" id="cartBadge">0 item</span>
+      <span class="small">WA: <b>0821-4305-7979</b></span>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="grid">
+
+    <!-- LEFT: MENU -->
+    <div class="card">
+      <div class="top">
+        <div>
+          <h2>Menu</h2>
+          <span>Cari menu, tambah ke keranjang, lalu klik “Pesan Sekarang”</span>
+        </div>
+        <div style="min-width:260px;flex:1;max-width:360px">
+          <input id="search" class="input" placeholder="Cari menu… (contoh: mie, udang, es, thai tea)" />
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="small">Kategori</div>
+        <div class="cats" id="cats"></div>
+
+        <div class="menu" id="menu"></div>
+      </div>
+    </div>
+
+    <!-- RIGHT: CART + CHECKOUT -->
+    <div class="card">
+      <div class="top">
+        <div>
+          <h2>Keranjang</h2>
+          <span>Total otomatis + PPN 11%</span>
+        </div>
+        <button class="btn ghost" id="clearCart" type="button">Kosongkan</button>
+      </div>
+
+      <div class="section">
+        <div class="cartlist" id="cartList"></div>
+
+        <div class="totals" id="totals"></div>
+
+        <div class="noteBox">
+          Estimasi total sudah termasuk <b>PPN 11%</b> dari subtotal menu.
+        </div>
+
+        <div style="margin-top:14px">
+          <div class="two">
+            <div>
+              <div class="small">Nama</div>
+              <input id="custName" class="input" placeholder="Nama pemesan" />
+            </div>
+            <div>
+              <div class="small">No HP</div>
+              <input id="custPhone" class="input" placeholder="08xxxxxxxxxx" inputmode="numeric" />
+            </div>
+          </div>
+
+          <div style="margin-top:10px">
+            <div class="small">Alamat (wajib)</div>
+            <input id="custAddr" class="input" placeholder="Contoh: Jl. Gunung Arjuna No 12, Mimbaan" />
+          </div>
+
+          <div style="margin-top:10px">
+            <div class="small">Catatan untuk GOFAST (opsional)</div>
+            <textarea id="custNote" class="input" placeholder="Contoh: patokan rumah, minta struk, dll"></textarea>
+          </div>
+
+          <div style="margin-top:12px" class="row">
+            <button class="btn" id="waBtn" type="button" style="width:100%">Pesan Sekarang via WhatsApp</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<div class="stickybar">
+  <div class="stickyinner">
+    <div>
+      <div class="small">Total (incl. PPN 11%)</div>
+      <div style="font-weight:900" id="miniTotal">Rp 0</div>
+    </div>
+    <button class="btn" id="waBtn2" type="button">Pesan Sekarang</button>
+  </div>
+</div>
+
+<script>
+  // =========================
+  // CONFIG
+  // =========================
+  const WA_NUMBER_E164 = "6282143057979"; // 0821-4305-7979
+  const PPN_RATE = 0.11;
+
+  // =========================
+  // MENU DATA (dari list kamu)
+  // =========================
+  const MENU_DATA = [
+    // PAKET - COMBAT
+    { id:"combat-a", cat:"Paket", name:"GACOAN COMBAT A", price:48183, desc:"Paket Combat (Take Away)" },
+    { id:"combat-b", cat:"Paket", name:"GACOAN COMBAT B", price:48183, desc:"Paket Combat (Take Away)" },
+    { id:"combat-c", cat:"Paket", name:"GACOAN COMBAT C", price:48183, desc:"Paket Combat (Take Away)" },
+    { id:"combat-d", cat:"Paket", name:"GACOAN COMBAT D", price:48183, desc:"Paket Combat (Take Away)" },
+    { id:"combat-e", cat:"Paket", name:"GACOAN COMBAT E", price:48183, desc:"Paket Combat (Take Away)" },
+    { id:"combat-f", cat:"Paket", name:"GACOAN COMBAT F", price:48183, desc:"Paket Combat (Take Away)" },
+
+    // PAKET - FEST
+    { id:"fest-a", cat:"Paket", name:"PAKET FEST A", price:24546, desc:"Paket Fest (Take Away)" },
+    { id:"fest-c", cat:"Paket", name:"PAKET FEST C", price:25455, desc:"Paket Fest (Take Away)" },
+
+    // MIE
+    { id:"mie-gacoan", cat:"Mie", name:"MIE GACOAN", price:10000, opts:{ level:[0,1,2,3,4,6,8] }, desc:"Pilih level pedas." },
+    { id:"mie-hompimpa", cat:"Mie", name:"MIE HOMPIMPA", price:10000, opts:{ level:[1,2,3,4,6,8] }, desc:"Pilih level pedas." },
+    { id:"mie-suit", cat:"Mie", name:"MIE SUIT", price:10000, desc:"Non pedas." },
+
+    // DIMSUM
+    { id:"pangsit-goreng", cat:"Dimsum", name:"PANGSIT GORENG", price:10000, desc:"Dimsum goreng." },
+    { id:"lumpia-udang", cat:"Dimsum", name:"LUMPIA UDANG", price:9091, desc:"Lumpia udang." },
+    { id:"udang-keju", cat:"Dimsum", name:"UDANG KEJU", price:9091, desc:"Udang keju." },
+    { id:"udang-rambutan", cat:"Dimsum", name:"UDANG RAMBUTAN", price:9091, desc:"Udang rambutan." },
+    { id:"siomay", cat:"Dimsum", name:"SIOMAY", price:9091, desc:"Siomay." },
+
+    // ES BUAH
+    { id:"es-teklek", cat:"Es Buah", name:"ES TEKLEK", price:6364, desc:"Es buah." },
+    { id:"es-gobak-sodor", cat:"Es Buah", name:"ES GOBAK SODOR", price:9091, desc:"Es buah." },
+    { id:"es-petak-umpet", cat:"Es Buah", name:"ES PETAK UMPET", price:9091, desc:"Es buah." },
+    { id:"es-sluku-bathok", cat:"Es Buah", name:"ES SLUKU BATHOK", price:6364, desc:"Es buah." },
+
+    // BEVERAGES
+    { id:"air-mineral", cat:"Beverages", name:"AIR MINERAL", price:4546, desc:"Minuman." },
+    { id:"tea", cat:"Beverages", name:"TEA", price:4546, desc:"Minuman." },
+    { id:"orange", cat:"Beverages", name:"ORANGE", price:5455, desc:"Minuman." },
+    { id:"lemon-tea", cat:"Beverages", name:"LEMON TEA", price:6364, desc:"Minuman." },
+    { id:"milo", cat:"Beverages", name:"MILO", price:8182, desc:"Minuman." },
+    { id:"teh-tarik", cat:"Beverages", name:"TEH TARIK", price:6819, desc:"Minuman." },
+    { id:"vanilla-latte", cat:"Beverages", name:"VANILLA LATTE", price:8182, desc:"Minuman." },
+    { id:"thai-green-tea", cat:"Beverages", name:"THAI GREEN TEA", price:8182, desc:"Minuman." },
+    { id:"thai-tea", cat:"Beverages", name:"THAI TEA", price:8182, desc:"Minuman." },
+  ];
+
+  // =========================
+  // STATE
+  // =========================
+  const LS_KEY = "gofast_gacoan_cart_v2";
+  let cat = "Semua";
+  let q = "";
+  let cart = loadCart();
+
+  // =========================
+  // HELPERS
+  // =========================
+  function rupiah(n){
+    try { return new Intl.NumberFormat("id-ID").format(n); }
+    catch(e){ return String(n); }
+  }
+  function loadCart(){
+    try{
+      const raw = localStorage.getItem(LS_KEY);
+      return raw ? JSON.parse(raw) : [];
+    }catch(e){ return []; }
+  }
+  function saveCart(){ localStorage.setItem(LS_KEY, JSON.stringify(cart)); }
+  function setBadge(){
+    const count = cart.reduce((a,i)=>a+i.qty,0);
+    document.getElementById("cartBadge").textContent = `${count} item`;
+  }
+  function uniqueCats(){
+    const set = new Set(MENU_DATA.map(x=>x.cat));
+    return ["Semua", ...Array.from(set)];
+  }
+  function findItem(id){ return MENU_DATA.find(x=>x.id===id); }
+
+  function calc(){
+    const subtotal = cart.reduce((sum,ci)=>{
+      const it = findItem(ci.id);
+      return sum + (it ? it.price * ci.qty : 0);
+    },0);
+    // PPN 11% dari subtotal
+    const ppn = Math.round(subtotal * PPN_RATE);
+    const total = subtotal + ppn;
+    return { subtotal, ppn, total };
+  }
+
+  // =========================
+  // RENDER
+  // =========================
+  function renderCats(){
+    const el = document.getElementById("cats");
+    el.innerHTML = "";
+    uniqueCats().forEach(c=>{
+      const b = document.createElement("button");
+      b.className = "catbtn" + (c===cat ? " active" : "");
+      b.textContent = c;
+      b.type = "button";
+      b.onclick = ()=>{ cat=c; renderMenu(); renderCats(); };
+      el.appendChild(b);
+    });
+  }
+
+  function renderMenu(){
+    const el = document.getElementById("menu");
+    el.innerHTML = "";
+
+    const filtered = MENU_DATA
+      .filter(x => cat==="Semua" ? true : x.cat===cat)
+      .filter(x => (x.name+" "+(x.desc||"")).toLowerCase().includes(q.toLowerCase()));
+
+    if(!filtered.length){
+      el.innerHTML = `<div class="small" style="padding:6px 2px;color:var(--muted)">Menu tidak ditemukan.</div>`;
+      return;
+    }
+
+    filtered.forEach(item=>{
+      const div = document.createElement("div");
+      div.className = "item";
+
+      const hasLevel = item.opts && item.opts.level && item.opts.level.length;
+
+      div.innerHTML = `
+        <h3>${item.name}</h3>
+        <div class="meta">
+          <div class="price">Rp ${rupiah(item.price)}</div>
+          <button class="btn" type="button">Tambah</button>
+        </div>
+        <div class="desc">${item.desc || ""}</div>
+
+        ${hasLevel ? `
+          <div style="margin-top:10px">
+            <div class="small">Level</div>
+            <select class="input levelSel" style="margin-top:6px">
+              ${item.opts.level.map(l=>`<option value="${l}">${l}</option>`).join("")}
+            </select>
+          </div>
+        ` : ""}
+
+        <div style="margin-top:10px">
+          <div class="small">Catatan item (opsional)</div>
+          <input class="input noteInp" placeholder="Contoh: tanpa bawang, extra saus, dll" style="margin-top:6px"/>
+        </div>
+      `;
+
+      const addBtn = div.querySelector("button.btn");
+      addBtn.onclick = ()=>{
+        const levelSel = div.querySelector(".levelSel");
+        const noteInp = div.querySelector(".noteInp");
+        const level = levelSel ? Number(levelSel.value) : null;
+        const note = (noteInp ? noteInp.value : "").trim();
+        addToCart(item.id, { level, note });
+        if(noteInp) noteInp.value = "";
+      };
+
+      el.appendChild(div);
+    });
+  }
+
+  function renderCart(){
+    const el = document.getElementById("cartList");
+    el.innerHTML = "";
+
+    if(!cart.length){
+      el.innerHTML = `<div class="small" style="color:var(--muted)">Keranjang masih kosong.</div>`;
+      renderTotals();
+      setBadge();
+      return;
+    }
+
+    cart.forEach((ci, idx)=>{
+      const it = findItem(ci.id);
+      if(!it) return;
+
+      const extra = [];
+      if(ci.level !== null && ci.level !== undefined) extra.push(`Level ${ci.level}`);
+      if(ci.note) extra.push(`Catatan: ${ci.note}`);
+
+      const row = document.createElement("div");
+      row.className = "cartitem";
+      row.innerHTML = `
+        <div style="min-width:0">
+          <h4>${it.name}</h4>
+          <div class="sub">${extra.length ? extra.join(" • ") : it.cat}</div>
+          <div style="margin-top:6px;font-weight:900">Rp ${rupiah(it.price * ci.qty)}</div>
+        </div>
+        <div class="qty">
+          <button class="qbtn" type="button" aria-label="Kurangi">−</button>
+          <div class="qnum">${ci.qty}</div>
+          <button class="qbtn" type="button" aria-label="Tambah">+</button>
+        </div>
+      `;
+      const [minus, plus] = row.querySelectorAll(".qbtn");
+      minus.onclick = ()=>changeQty(idx, -1);
+      plus.onclick = ()=>changeQty(idx, +1);
+
+      el.appendChild(row);
+    });
+
+    renderTotals();
+    setBadge();
+  }
+
+  function renderTotals(){
+    const el = document.getElementById("totals");
+    const { subtotal, ppn, total } = calc();
+
+    el.innerHTML = `
+      <div class="line"><span>Subtotal</span><span>Rp ${rupiah(subtotal)}</span></div>
+      <div class="line"><span>PPN 11%</span><span>Rp ${rupiah(ppn)}</span></div>
+      <div class="line grand"><span>Total</span><span>Rp ${rupiah(total)}</span></div>
+    `;
+
+    document.getElementById("miniTotal").textContent = `Rp ${rupiah(total)}`;
+  }
+
+  // =========================
+  // CART OPS
+  // =========================
+  function sameVariant(a, b){
+    return a.id===b.id && (a.level??null)===(b.level??null) && (a.note||"")===(b.note||"");
+  }
+  function addToCart(id, {level=null, note=""} = {}){
+    const variant = { id, level: (level===null?null:Number(level)), note: note||"", qty:1 };
+    const found = cart.find(x => sameVariant(x, variant));
+    if(found) found.qty += 1;
+    else cart.push(variant);
+
+    saveCart();
+    renderCart();
+  }
+  function changeQty(index, delta){
+    if(!cart[index]) return;
+    cart[index].qty += delta;
+    if(cart[index].qty <= 0) cart.splice(index,1);
+    saveCart();
+    renderCart();
+  }
+  function clearCart(){
+    cart = [];
+    saveCart();
+    renderCart();
+  }
+
+  // =========================
+  // WHATSAPP MESSAGE
+  // =========================
+  function buildWA(){
+    if(!cart.length){
+      alert("Keranjang masih kosong.");
+      return null;
+    }
+    const name = document.getElementById("custName").value.trim();
+    const phone = document.getElementById("custPhone").value.trim();
+    const addr = document.getElementById("custAddr").value.trim();
+    const note = document.getElementById("custNote").value.trim();
+
+    if(!addr){
+      alert("Alamat wajib diisi.");
+      return null;
+    }
+
+    const { subtotal, ppn, total } = calc();
+
+    const lines = [];
+    lines.push("Halo GOFAST, saya mau titip order Gacoan:");
+    lines.push("");
+    if(name) lines.push(`Nama: ${name}`);
+    if(phone) lines.push(`No HP: ${phone}`);
+    lines.push(`Alamat: ${addr}`);
+    lines.push("");
+    lines.push("Detail pesanan:");
+
+    cart.forEach(ci=>{
+      const it = findItem(ci.id);
+      if(!it) return;
+      const parts = [];
+      parts.push(`${ci.qty}x ${it.name}`);
+      if(ci.level !== null && ci.level !== undefined) parts.push(`(Level ${ci.level})`);
+      if(ci.note) parts.push(`{${ci.note}}`);
+      const lineTotal = it.price * ci.qty;
+      lines.push(`- ${parts.join(" ")} = Rp ${rupiah(lineTotal)}`);
+    });
+
+    lines.push("");
+    lines.push(`Subtotal: Rp ${rupiah(subtotal)}`);
+    lines.push(`PPN 11%: Rp ${rupiah(ppn)}`);
+    lines.push(`Total: Rp ${rupiah(total)}`);
+
+    if(note){
+      lines.push("");
+      lines.push(`Catatan: ${note}`);
+    }
+
+    lines.push("");
+    lines.push("Terima kasih.");
+
+    const text = lines.join("\n");
+    return `https://wa.me/${WA_NUMBER_E164}?text=${encodeURIComponent(text)}`;
+  }
+
+  // =========================
+  // EVENTS
+  // =========================
+  document.getElementById("search").addEventListener("input", (e)=>{
+    q = e.target.value || "";
+    renderMenu();
+  });
+
+  document.getElementById("clearCart").addEventListener("click", clearCart);
+
+  function waGo(){
+    const url = buildWA();
+    if(url) window.open(url, "_blank", "noopener,noreferrer");
+  }
+  document.getElementById("waBtn").addEventListener("click", waGo);
+  document.getElementById("waBtn2").addEventListener("click", waGo);
+
+  // init
+  renderCats();
+  renderMenu();
+  renderCart();
+</script>
+
+</body>
+</html>
